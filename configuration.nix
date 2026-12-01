@@ -102,6 +102,7 @@
       "slack"
       "claude"          # Claude desktop app
       "shottr"
+      "espanso"         # text expander
       "temurin@17"      # Eclipse Temurin JDK 17
       "abue-ammar/tinycast/tinycast"
       "anomalyco/tap/hex"

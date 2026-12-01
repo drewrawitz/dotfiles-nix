@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
+
+# Snippets available in every app. Docs: https://espanso.org/docs/matches/basics/
+# Anything that must stay off GitHub (work stuff) goes in match/private/, which is gitignored.
+
+matches:
+  - trigger: ":date"
+    replace: "{{today}}"
+    vars:
+      - name: today
+        type: date
+        params:
+          format: "%Y-%m-%d"
