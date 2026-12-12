@@ -30,7 +30,7 @@
       "/Applications/Helium.app"
       "/System/Applications/Calendar.app"
       "/System/Applications/Notes.app"
-      "/Applications/WezTerm.app"
+      "/Applications/Rex.app"
       "/Applications/GitHub Desktop.app"
     ];
     dock.wvous-tr-corner = 4;              # hot corner: top right shows desktop
