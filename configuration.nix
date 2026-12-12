@@ -26,6 +26,13 @@
     dock.magnification = true;             # icons grow on hover
     dock.largesize = 88;                   # hover size (16-128); unset means 128, which is "Large"
     dock.show-recents = false;             # no suggested/recent apps in the Dock
+    dock.persistent-apps = [               # the only apps pinned in the Dock, in order
+      "/Applications/Helium.app"
+      "/System/Applications/Calendar.app"
+      "/System/Applications/Notes.app"
+      "/Applications/WezTerm.app"
+      "/Applications/GitHub Desktop.app"
+    ];
     dock.wvous-tr-corner = 4;              # hot corner: top right shows desktop
     finder.FXPreferredViewStyle = "Nlsv";  # list view by default
     finder.CreateDesktop = false;          # clean desktop
@@ -35,6 +42,8 @@
     CustomUserPreferences.NSGlobalDomain.SLSMenuBarUseBlurredAppearance = true;
     # Tinycast > Settings > "Sync settings file", so it reads ~/.config/tinycast/settings.json (linked in home.nix).
     CustomUserPreferences."com.abueammar.tinycast".settingsFileEnabled = true;
+    # System Settings > Apple Intelligence & Siri > Siri off.
+    CustomUserPreferences."com.apple.assistant.support"."Assistant Enabled" = false;
   };
   # Mission Control mouse shortcuts: button 5 = Mission Control (id 38), button 4 = Application windows (id 39).
   # Spotlight's cmd+space (id 64) is off so Tinycast can have it.
