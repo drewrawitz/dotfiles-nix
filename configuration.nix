@@ -105,7 +105,6 @@
       "stripe/stripe-cli/stripe" # from stripe's own tap, since the stable nixpkgs branch freezes it
     ];
     casks = [
-      "wezterm"
       "1password"
       "github"          # GitHub Desktop
       "helium-browser"
@@ -117,6 +116,7 @@
       "tinycast"
       "anomalyco/tap/hex"
       "orbstack"        # Docker engine for project services (docker compose)
+      "tabularis"       # database GUI
     ];
   };
 }
