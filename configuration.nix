@@ -97,10 +97,12 @@
     taps = [
       "anomalyco/tap"
       "oven-sh/bun"
+      "stripe/stripe-cli"
     ];
     brews = [
       "mole"            # mac cleaner (nixpkgs' "mole" is an unrelated ssh tool)
       "oven-sh/bun/bun" # from bun's own tap, since nixpkgs' bun lags behind
+      "stripe/stripe-cli/stripe" # from stripe's own tap, since the stable nixpkgs branch freezes it
     ];
     casks = [
       "wezterm"
@@ -114,6 +116,7 @@
       "temurin@17"      # Eclipse Temurin JDK 17
       "tinycast"
       "anomalyco/tap/hex"
+      "orbstack"        # Docker engine for project services (docker compose)
     ];
   };
 }
