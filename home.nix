@@ -115,6 +115,10 @@ in
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.p10k.zsh";
   home.file.".tmux.conf".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.tmux.conf";
+  # The whole directory, so Lua files that init.lua requires later are tracked too.
+  # After editing, run `rex config reload` (bound to ctrl+a r).
+  home.file.".config/rex".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/rex";
   # Espanso writes a default config here on first launch, so force lets activation replace it.
   home.file."Library/Application Support/espanso" = {
     source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/espanso";
