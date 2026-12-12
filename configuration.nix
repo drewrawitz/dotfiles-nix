@@ -48,15 +48,23 @@
   # Mission Control mouse shortcuts: button 5 = Mission Control (id 38), button 4 = Application windows (id 39).
   # Spotlight's cmd+space (id 64) is off so Tinycast can have it.
   # -dict-add merges into the existing hotkeys, so shortcuts set in System Settings survive.
+  # Keychron K2 (vendor 1452, product 591): System Settings > Keyboard > Keyboard Shortcuts > Modifier Keys,
+  # Option -> Command and Caps Lock -> Escape. Applies on the next login or when the keyboard is plugged in.
   system.activationScripts.postActivation.text =
     let
       button = mask: "<dict><key>enabled</key><true/><key>value</key><dict><key>type</key><string>button</string><key>parameters</key><array><integer>${toString mask}</integer><integer>${toString mask}</integer><integer>0</integer></array></dict></dict>";
       spotlightOff = "<dict><key>enabled</key><false/><key>value</key><dict><key>type</key><string>standard</string><key>parameters</key><array><integer>32</integer><integer>49</integer><integer>1048576</integer></array></dict></dict>";
+      # HID keyboard usage codes: 0x29 escape, 0x39 caps lock, 0xE2/0xE3 left option/command, 0xE6/0xE7 right.
+      remap = src: dst: "<dict><key>HIDKeyboardModifierMappingSrc</key><integer>${toString (30064771072 + src)}</integer><key>HIDKeyboardModifierMappingDst</key><integer>${toString (30064771072 + dst)}</integer></dict>";
     in ''
       sudo -u ${user} defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add \
         38 '${button 16}' \
         39 '${button 8}' \
         64 '${spotlightOff}'
+      sudo -u ${user} defaults -currentHost write -g com.apple.keyboard.modifiermapping.1452-591-0 -array \
+        '${remap 57 41}' \
+        '${remap 226 227}' \
+        '${remap 230 231}'
       sudo -u ${user} /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
       # Same notification System Settings posts, so a _HIHideMenuBar change applies without logging out.
       launchctl asuser "$(id -u -- ${user})" sudo --user=${user} -- /usr/bin/osascript -l JavaScript -e \
