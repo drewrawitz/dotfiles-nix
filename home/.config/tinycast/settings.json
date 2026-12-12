@@ -12,6 +12,7 @@
   "appearance": {
     "theme": "system",
     "animations": true,
+    "iconStyle": "system",
     "interfaceSize": "standard",
     "compactMode": true,
     "compactBarCommands": [
@@ -48,7 +49,23 @@
       "/System/Library/CoreServices/Finder.app",
       "~/Applications"
     ],
-    "apps": {}
+    "apps": {
+      "com.apple.Chess": {
+        "shortcut": null,
+        "alias": null,
+        "showInLauncher": false
+      },
+      "com.apple.TV": {
+        "shortcut": null,
+        "alias": null,
+        "showInLauncher": false
+      },
+      "com.apple.stocks": {
+        "shortcut": null,
+        "alias": null,
+        "showInLauncher": false
+      }
+    }
   },
   "systemSettings": {
     "enabled": true,
@@ -80,6 +97,8 @@
     "webSearch": false,
     "choices": true,
     "expandsReasoning": false,
+    "usageMenuBar": false,
+    "usageAlerts": true,
     "systemPrompt": "",
     "systemPromptEnabled": true,
     "retentionDays": "forever",
@@ -109,6 +128,7 @@
     "scopes": [
       "~"
     ],
+    "includesHiddenFiles": false,
     "ignorePatterns": [],
     "removedDefaultPatterns": [],
     "showInLauncher": false,
@@ -125,6 +145,7 @@
   "snippets": {
     "showInLauncher": true,
     "folder": null,
+    "defaultAction": "paste",
     "commands": {}
   },
   "navigation": {
