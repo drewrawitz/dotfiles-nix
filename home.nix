@@ -93,6 +93,12 @@ in
 			process = "git-lfs filter-process";
 			required = true;
 		};
+		# HTTPS pushes use the `gh auth login` token. This is what `gh auth setup-git` would
+		# write, but it can't write into this read-only file. The empty entry clears any
+		# helper set elsewhere (e.g. osxkeychain) so gh's is the only one asked.
+		settings.credential = lib.genAttrs [ "https://github.com" "https://gist.github.com" ] (_: {
+			helper = [ "" "!${pkgs.gh}/bin/gh auth git-credential" ];
+		});
 	};
 
   # Edit-in-place: the real file stays in my repo, ~/.config just points at it.
