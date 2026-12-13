@@ -114,6 +114,7 @@
     ];
     casks = [
       "1password"
+      "1password-cli"   # `op`, the 1Password CLI (cask, since nixpkgs' stable branch lags behind)
       "github"          # GitHub Desktop
       "helium-browser"
       "slack"
