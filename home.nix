@@ -66,6 +66,7 @@ in
         bindkey '^f' autosuggest-accept
         [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
         eval "$(fnm env --use-on-cd --version-file-strategy=recursive --shell zsh)"
+        . "$HOME/.config/vite-plus/env"
         take() { mkdir -p "$1" && cd "$1"; }
       ''
     ];
