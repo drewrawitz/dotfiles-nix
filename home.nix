@@ -16,6 +16,7 @@ in
     fd        # fast find
     fzf       # fuzzy finder
     jq        # json on the command line
+    age       # opens encrypted attic backups (1.3+ for post-quantum keys)
     lazygit
     neovim
     tree-sitter  # LazyVim compiles treesitter parsers with it
@@ -25,10 +26,11 @@ in
     google-cloud-sdk  # gcloud, bundles its own python
     fnm       # node version manager
     pnpm      # node package manager
+    rustup    # rust toolchain manager; provides cargo/rustc
     skillshare  # syncs agent skills across AI CLIs (from the skillshare flake's overlay)
   ];
   home.sessionVariables.EDITOR = "nvim";
-  home.sessionPath = [ "$HOME/.local/bin" ];
+  home.sessionPath = [ "$HOME/.local/bin" "$HOME/.cargo/bin" ];
 
   # Claude Code's native installer self-updates, so only run it when claude is missing.
   home.activation.installClaudeCode = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
@@ -43,6 +45,14 @@ in
     if ! ${pkgs.fnm}/bin/fnm exec --using=default true >/dev/null 2>&1; then
       { run ${pkgs.fnm}/bin/fnm install --lts && run ${pkgs.fnm}/bin/fnm default lts-latest; } \
         || echo "Default Node install failed; run: fnm install --lts && fnm default lts-latest"
+    fi
+  '';
+
+  # Give a fresh machine a stable Rust toolchain; after that, rustup owns which toolchains are installed.
+  home.activation.installDefaultRust = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    if ! ${pkgs.rustup}/bin/rustup default >/dev/null 2>&1; then
+      run ${pkgs.rustup}/bin/rustup default stable \
+        || echo "Default Rust install failed; run: rustup default stable"
     fi
   '';
 
