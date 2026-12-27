@@ -1,0 +1,10 @@
+#!/bin/bash
+set -euo pipefail
+cd "$HOME/.dotfiles"
+if [[ $# == 1 && "$1" == update ]]; then
+  nix flake update bloodcast
+  nix run .#bloodcast -- install --launch
+  echo "Commit any flake.lock change to share this revision with other Macs."
+else
+  exec nix run .#bloodcast -- "$@"
+fi

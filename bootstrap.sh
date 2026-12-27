@@ -43,6 +43,15 @@ else
   echo "    flake.nix already matches \"$REAL_USER\", nothing to do."
 fi
 
+cert="$HOME/Library/Application Support/Bloodcast/signing.pem"
+if [[ "$(uname -m)" == arm64 && -t 0 && ! -e "$cert" && ! -L "$cert" ]]; then
+  echo "Bloodcast can use a dedicated local signing identity to keep Accessibility approval across updates."
+  read -r -p "Set up Bloodcast signing in your login keychain now? [y/N] " REPLY
+  if [[ "$REPLY" == [yY] ]]; then
+    "$DIR/bin/bloodcast" setup --sign-only
+  fi
+fi
+
 echo "==> Step 4: first switch"
 # rebuild.sh doesn't need darwin-rebuild to be installed: it builds the
 # locked config as you and activates it with that build's own darwin-rebuild.

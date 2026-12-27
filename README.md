@@ -56,13 +56,14 @@ Change the host label or CPU architecture if needed, and read the Homebrew clean
 ./bootstrap.sh
 ```
 
-`bootstrap.sh` does four things, in order:
+`bootstrap.sh` does five things, in order:
 
 1. Installs Determinate Nix, if it isn't already installed.
 2. Symlinks this repo to `~/.dotfiles`.
    This has to happen before the first build, because `home.nix` points at config files through `~/.dotfiles`.
 3. Checks the `user` configured in `flake.nix` against your actual macOS username, and offers to fix it for you if they differ.
-4. Runs `rebuild.sh` for the first switch.
+4. Offers [local Bloodcast signing](#one-time-local-signing) on Apple Silicon if the certificate is missing.
+5. Runs `rebuild.sh` for the first switch.
    It builds this repo's locked flake config as you, then activates it as root with the `darwin-rebuild` from that build.
 
 After that, you're on the normal workflow below.
@@ -74,7 +75,7 @@ These need a human, so the config can't do them:
 - Set Helium as the default browser (System Settings → Desktop & Dock → Default web browser). macOS requires a confirmation click.
 - `gh auth login`, and let it set up git to use your GitHub login.
 - Open Helium and click Enable on each extension it says was added. Chromium-based browsers never turn on an extension installed from outside the browser until you approve it.
-- [Set up Bloodcast signing and Accessibility](#bloodcast), then open the managed app.
+- Open [Bloodcast](#bloodcast) and grant Accessibility access.
 - Enter the Shottr license.
 - Sign into 1Password, Slack and GitHub Desktop.
 - In 1Password → Settings → Browser, use Add Browser to allow Helium, or the 1Password extension can't connect to the app.
@@ -101,9 +102,8 @@ Home Manager runs `make app` as you in a temporary directory. The compiler is pr
 to this build. A valid bundle with the same source, compiler and signing certificate
 is reused. Activation never starts or quits the app.
 
-1. For stable permissions, [set up signing](#one-time-local-signing) before the first
-   launch. You can also do this before bootstrap.
-2. Quit any other copy, then run `open "$HOME/Applications/Bloodcast.app"`.
+1. If you skipped the bootstrap prompt, you can still [set up signing](#one-time-local-signing) before the first launch.
+2. Run `bloodcast` in a new shell to open the installed app.
    Spotlight's Cmd+Space shortcut is disabled so Bloodcast can use it.
 3. For window shortcuts and snippet expansion, add that app under **System Settings → Privacy & Security →
    Accessibility** and enable it. Retry the shortcut. With the same path and signing
@@ -125,74 +125,19 @@ public in this repo. Select **Private** for personal or work snippets.
 Bloodcast saves those in plain text in `~/.config/bloodcast/private.json`,
 outside the checkout.
 
-**Updates.** Push your changes to Bloodcast’s `main` branch, quit the managed
-app, then run these commands from the dotfiles checkout.
+### Bloodcast commands
 
-```sh
-nix flake update bloodcast
-./rebuild.sh
-```
+Run `bloodcast help` from any directory after bootstrap. The [CLI and installer](https://github.com/drewrawitz/bloodcast#install-and-manage-bloodcast) ship with Bloodcast. The [dotfiles command](bin/bloodcast) supplies the Nix update workflow, and [bloodcast.nix](bloodcast.nix) pins the compiler and sets the development checkout to `~/www/bloodcast`.
 
-Commit the updated `flake.lock` to use that revision on other Macs.
-Ordinary rebuilds keep the locked revision. No release or tag is required.
+- `bloodcast setup` sets up signing, installs the locked build and opens it.
+- `bloodcast update` refreshes only the Bloodcast input from GitHub and switches to the new build. Commit and push `flake.lock` to share it with other Macs.
+- `bloodcast dev` builds and opens your working tree. `bloodcast stable` returns to the installed app. Both use the same settings and clipboard history.
 
-**Development.** The installer never touches `~/www/bloodcast`. Both copies
-share settings and shortcuts. Quit the managed copy before running `make run`
-in the checkout. Quit the development copy before reopening the managed path.
+No sudo or full system activation is needed for app updates. Switching copies stops active Caffeinate timers.
 
 ### One-time local signing
 
-Skip this if you already have the dedicated identity and its `signing.pem`.
-Without the PEM, the Makefile signs ad hoc and macOS may ask again for
-Accessibility after updates. With the PEM, it checks the exact self-issued
-Bloodcast name and uses that certificate's fingerprint. A bad certificate or
-missing key stops installation. No Apple signing account is involved.
-
-On a **new Mac only**, run the following as your user, without sudo. Use a
-temporary passphrase for the encrypted key and PKCS#12 export and enter it
-again at import. Approve the user trust change for code signing. The
-[macOS security tool](https://github.com/apple-oss-distributions/Security/blob/main/SecurityTool/macOS/security.1)
-imports the key as non-exportable (`-x`). Only this manual step changes trust.
-
-```sh
-(
-  set -eu
-  umask 077
-  export PATH=/usr/bin:/bin
-  dir="$HOME/Library/Application Support/Bloodcast"
-  keychain="$HOME/Library/Keychains/login.keychain-db"
-  mkdir -p "$dir"
-  if [ -e "$dir/signing.pem" ] || [ -L "$dir/signing.pem" ]; then
-    echo "Refusing to replace signing.pem" >&2
-    exit 1
-  fi
-  tmp=$(mktemp -d)
-  trap 'rm -rf "$tmp"' EXIT
-  cd "$tmp"
-  cat > cert.cnf <<'CONF'
-[req]
-prompt = no
-distinguished_name = subject
-x509_extensions = usage
-[subject]
-CN = Bloodcast Local Development
-[usage]
-basicConstraints = critical,CA:FALSE
-keyUsage = critical,digitalSignature
-extendedKeyUsage = critical,codeSigning
-CONF
-  openssl req -newkey rsa:3072 -x509 -sha256 -days 3652 -config cert.cnf \
-    -keyout key.pem -out cert.pem
-  openssl pkcs12 -export -inkey key.pem -in cert.pem -out signing.p12
-  security import signing.p12 -k "$keychain" -f pkcs12 -x -T /usr/bin/codesign
-  security add-trusted-cert -k "$keychain" -r trustRoot -p codeSign cert.pem
-  cp cert.pem "$dir/signing.pem"
-)
-```
-
-This creates a roughly ten-year identity in your login keychain. If you already
-bootstrapped, quit the managed copy and run `./rebuild.sh` to pick up the PEM
-before granting Accessibility.
+On a new Mac, answer **y** when bootstrap offers signing. Choose a temporary passphrase, repeat it in the macOS import dialog, and approve code-signing trust for **Bloodcast Local Development**. If you skipped this step, run `bloodcast setup` later. Normal rebuilds never change keychain trust. See [local signing](https://github.com/drewrawitz/bloodcast#local-signing) for details.
 
 ## Daily use
 

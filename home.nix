@@ -1,11 +1,11 @@
-{ config, lib, pkgs, user, ... }:
+{ config, lib, pkgs, user, bloodcastPackage, ... }:
 
 let
   dotfiles = "${config.home.homeDirectory}/.dotfiles";
 in
 
 {
-  imports = [ ./helium.nix ./bloodcast.nix ];
+  imports = [ ./helium.nix ];
 
   home.username = user;
   home.homeDirectory = "/Users/${user}";
@@ -30,7 +30,7 @@ in
     skillshare  # syncs agent skills across AI CLIs (from the skillshare flake's overlay)
   ];
   home.sessionVariables.EDITOR = "nvim";
-  home.sessionPath = [ "$HOME/.local/bin" "$HOME/.cargo/bin" ];
+  home.sessionPath = [ "$HOME/.dotfiles/bin" "$HOME/.local/bin" "$HOME/.cargo/bin" ];
 
   # Claude Code's native installer self-updates, so only run it when claude is missing.
   home.activation.installClaudeCode = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
@@ -117,6 +117,11 @@ in
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/wezterm";
   home.file.".config/nvim".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/nvim";
+  home.activation.installBloodcast = lib.mkIf pkgs.stdenv.hostPlatform.isAarch64 (
+    lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+      run ${bloodcastPackage}/bin/bloodcast install
+    ''
+  );
   # Bloodcast resolves the link before saving, so only the preferences file is shared.
   home.file.".config/bloodcast/config.json".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/bloodcast/config.json";
