@@ -171,6 +171,11 @@
   "launchAtLogin" : true,
   "launcherShortcut" : "cmd+space",
   "maximizeShortcut" : "ctrl+cmd+space",
+  "quicklinks" : {
+    "g, google" : "https://www.google.com/search?q={query}",
+    "gh" : "https://github.com/{query}",
+    "hn, news" : "https://news.ycombinator.com"
+  },
   "showLauncherOnStartup" : true,
   "snippets" : {
     ":handoff" : "Make me a handoff prompt for another highly capable, trusted agent to work on as a markdown artifact. I'll copy and paste it myself. Don't be overly defensive, trust the agent.",
