@@ -118,7 +118,6 @@
       "slack"
       "claude"          # Claude desktop app
       "shottr"
-      "espanso"         # text expander
       "temurin@17"      # Eclipse Temurin JDK 17
       "anomalyco/tap/hex"
       "orbstack"        # Docker engine for project services (docker compose)

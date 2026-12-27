@@ -129,11 +129,6 @@ in
   # After editing, run `rex config reload` (bound to ctrl+a r).
   home.file.".config/rex".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/rex";
-  # Espanso writes a default config here on first launch, so force lets activation replace it.
-  home.file."Library/Application Support/espanso" = {
-    source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/espanso";
-    force = true;
-  };
   # Herdr writes a default keys.json whenever it finds none (first launch, or the moment the old
   # file is moved away), so force lets activation replace that copy with the link.
   # Herdr only watches its own folder, so after editing these in the repo, nudge it:

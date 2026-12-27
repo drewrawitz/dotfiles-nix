@@ -105,7 +105,7 @@ is reused. Activation never starts or quits the app.
    launch. You can also do this before bootstrap.
 2. Quit any other copy, then run `open "$HOME/Applications/Bloodcast.app"`.
    Spotlight's Cmd+Space shortcut is disabled so Bloodcast can use it.
-3. For window shortcuts, add that app under **System Settings → Privacy & Security →
+3. For window shortcuts and snippet expansion, add that app under **System Settings → Privacy & Security →
    Accessibility** and enable it. Retry the shortcut. With the same path and signing
    identity, this should be a one-time approval per Mac.
 
@@ -113,9 +113,17 @@ is reused. Activation never starts or quits the app.
 [`home/.config/bloodcast/config.json`](home/.config/bloodcast/config.json).
 Settings writes through the link. Review the Git diff before committing.
 If you have a regular file there before bootstrap, merge your preferences into
-the checkout and move the original aside first. Clipboard history is enabled,
-but clips stay in memory. Usage scores and signing material stay on the Mac.
+the checkout and move the original aside first. Clipboard history is enabled.
+Bloodcast stores clips locally in an unencrypted database under
+`~/Library/Application Support/Bloodcast/Clipboard/`. Clips, usage scores and
+signing material stay on the Mac.
 Launch at login is off. To enable it, use Settings in the managed copy.
+
+**Snippets.** Manage text expansions in **Settings → Snippets**. Automatic
+expansion is enabled. Shared snippets like `:handoff` and `:simplify` are
+public in this repo. Select **Private** for personal or work snippets.
+Bloodcast saves those in plain text in `~/.config/bloodcast/private.json`,
+outside the checkout.
 
 **Updates.** Push your changes to Bloodcast’s `main` branch, quit the managed
 app, then run these commands from the dotfiles checkout.

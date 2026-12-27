@@ -9,3 +9,7 @@ result-*
 # Herdr writes these API typings into every mod folder it loads
 home/.config/herdr-app/mods/*/gpui-kit.d.ts
 home/.config/herdr-app/mods/*/jsconfig.json
+
+# Keep private snippets out of Git, including leftovers on older checkouts.
+home/.config/*/match/private/
+home/.config/bloodcast/private.json

@@ -3,11 +3,11 @@
     "bloodcast": {
       "flake": false,
       "locked": {
-        "lastModified": 1798342225,
-        "narHash": "sha256-z6RmffmkVxknELHp9EmVqDytTGOCIxGAr6Fzf2HaXxQ=",
+        "lastModified": 1798385535,
+        "narHash": "sha256-4AEiVKPop5Jvp14GNLFNYJ6Si5zEk17FogQXcfNYjc0=",
         "owner": "drewrawitz",
         "repo": "bloodcast",
-        "rev": "ecbc18aa5e2664da3b71448ae891a60083b8b9fa",
+        "rev": "3e7c52257d347f56c482b1a41a6cc42ed36258f6",
         "type": "github"
       },
       "original": {
