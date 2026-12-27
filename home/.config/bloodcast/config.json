@@ -168,7 +168,7 @@
   "clipboardShortcut" : "shift+cmd+v",
   "firstThirdShortcut" : "ctrl+cmd+left",
   "lastThirdShortcut" : "ctrl+cmd+right",
-  "launchAtLogin" : false,
+  "launchAtLogin" : true,
   "launcherShortcut" : "cmd+space",
   "maximizeShortcut" : "ctrl+cmd+space",
   "showLauncherOnStartup" : true,
