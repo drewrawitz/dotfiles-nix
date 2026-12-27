@@ -40,13 +40,11 @@
     trackpad.TrackpadRightClick = true;    # two-finger tap to right click
     # System Settings > Menu Bar > "Show menu bar background". nix-darwin has no typed option for it yet.
     CustomUserPreferences.NSGlobalDomain.SLSMenuBarUseBlurredAppearance = true;
-    # Tinycast > Settings > "Sync settings file", so it reads ~/.config/tinycast/settings.json (linked in home.nix).
-    CustomUserPreferences."com.abueammar.tinycast".settingsFileEnabled = true;
     # System Settings > Apple Intelligence & Siri > Siri off.
     CustomUserPreferences."com.apple.assistant.support"."Assistant Enabled" = false;
   };
   # Mission Control mouse shortcuts: button 5 = Mission Control (id 38), button 4 = Application windows (id 39).
-  # Spotlight's cmd+space (id 64) is off so Tinycast can have it.
+  # Spotlight's cmd+space (id 64) is off so Bloodcast can have it.
   # -dict-add merges into the existing hotkeys, so shortcuts set in System Settings survive.
   # Keychron K2 (vendor 1452, product 591): System Settings > Keyboard > Keyboard Shortcuts > Modifier Keys,
   # Option -> Command and Caps Lock -> Escape. Applies on the next login or when the keyboard is plugged in.
@@ -122,7 +120,6 @@
       "shottr"
       "espanso"         # text expander
       "temurin@17"      # Eclipse Temurin JDK 17
-      "tinycast"
       "anomalyco/tap/hex"
       "orbstack"        # Docker engine for project services (docker compose)
       "tabularis"       # database GUI

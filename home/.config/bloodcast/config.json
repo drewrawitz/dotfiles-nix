@@ -1,0 +1,174 @@
+{
+  "apps" : {
+    "cc.ffitch.shottr" : {
+      "aliases" : [
+        "images",
+        "screenshot"
+      ]
+    },
+    "com.anthropic.claude-code-url-handler" : {
+      "hidden" : true
+    },
+    "com.apple.AddressBook" : {
+      "hidden" : true
+    },
+    "com.apple.airport.airportutility" : {
+      "hidden" : true
+    },
+    "com.apple.audio.AudioMIDISetup" : {
+      "hidden" : true
+    },
+    "com.apple.Automator" : {
+      "hidden" : true
+    },
+    "com.apple.BluetoothFileExchange" : {
+      "hidden" : true
+    },
+    "com.apple.Chess" : {
+      "hidden" : true
+    },
+    "com.apple.ColorSyncUtility" : {
+      "hidden" : true
+    },
+    "com.apple.Console" : {
+      "hidden" : true
+    },
+    "com.apple.Dictionary" : {
+      "hidden" : true
+    },
+    "com.apple.DigitalColorMeter" : {
+      "hidden" : true
+    },
+    "com.apple.DiskUtility" : {
+      "hidden" : true
+    },
+    "com.apple.exposelauncher" : {
+      "hidden" : true
+    },
+    "com.apple.FaceTime" : {
+      "hidden" : true
+    },
+    "com.apple.findmy" : {
+      "hidden" : true
+    },
+    "com.apple.FontBook" : {
+      "hidden" : true
+    },
+    "com.apple.freeform" : {
+      "hidden" : true
+    },
+    "com.apple.games" : {
+      "hidden" : true
+    },
+    "com.apple.GenerativePlaygroundApp" : {
+      "hidden" : true
+    },
+    "com.apple.grapher" : {
+      "hidden" : true
+    },
+    "com.apple.helpviewer" : {
+      "hidden" : true
+    },
+    "com.apple.Home" : {
+      "hidden" : true
+    },
+    "com.apple.Image_Capture" : {
+      "hidden" : true
+    },
+    "com.apple.journal" : {
+      "hidden" : true
+    },
+    "com.apple.Magnifier" : {
+      "hidden" : true
+    },
+    "com.apple.mail" : {
+      "hidden" : true
+    },
+    "com.apple.Maps" : {
+      "hidden" : true
+    },
+    "com.apple.MigrateAssistant" : {
+      "hidden" : true
+    },
+    "com.apple.mobilephone" : {
+      "hidden" : true
+    },
+    "com.apple.Music" : {
+      "hidden" : true
+    },
+    "com.apple.news" : {
+      "hidden" : true
+    },
+    "com.apple.Passwords" : {
+      "hidden" : true
+    },
+    "com.apple.PhotoBooth" : {
+      "hidden" : true
+    },
+    "com.apple.Photos" : {
+      "hidden" : true
+    },
+    "com.apple.podcasts" : {
+      "hidden" : true
+    },
+    "com.apple.printcenter" : {
+      "hidden" : true
+    },
+    "com.apple.ScreenContinuity" : {
+      "hidden" : true
+    },
+    "com.apple.screenshot.launcher" : {
+      "hidden" : true
+    },
+    "com.apple.ScriptEditor2" : {
+      "hidden" : true
+    },
+    "com.apple.shortcuts" : {
+      "hidden" : true
+    },
+    "com.apple.siri.launcher" : {
+      "hidden" : true
+    },
+    "com.apple.stocks" : {
+      "hidden" : true
+    },
+    "com.apple.SystemProfiler" : {
+      "hidden" : true
+    },
+    "com.apple.Terminal" : {
+      "hidden" : true
+    },
+    "com.apple.TextEdit" : {
+      "hidden" : true
+    },
+    "com.apple.TV" : {
+      "hidden" : true
+    },
+    "com.apple.VoiceMemos" : {
+      "hidden" : true
+    },
+    "com.apple.VoiceOverUtility" : {
+      "hidden" : true
+    },
+    "com.apple.weather" : {
+      "hidden" : true
+    },
+    "com.mimestream.Mimestream" : {
+      "aliases" : [
+        "mail",
+        "email"
+      ]
+    },
+    "net.battle.bootstrapper" : {
+      "hidden" : true
+    }
+  },
+  "centerThirdShortcut" : "ctrl+cmd+down",
+  "clipboardHistoryEnabled" : true,
+  "firstThirdShortcut" : "ctrl+cmd+left",
+  "lastThirdShortcut" : "ctrl+cmd+right",
+  "launchAtLogin" : false,
+  "launcherShortcut" : "cmd+space",
+  "maximizeShortcut" : "ctrl+cmd+space",
+  "showLauncherOnStartup" : true
+}

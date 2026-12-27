@@ -5,7 +5,7 @@ let
 in
 
 {
-  imports = [ ./helium.nix ];
+  imports = [ ./helium.nix ./bloodcast.nix ];
 
   home.username = user;
   home.homeDirectory = "/Users/${user}";
@@ -117,10 +117,9 @@ in
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/wezterm";
   home.file.".config/nvim".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/nvim";
-  # The whole directory, not settings.json alone, so Tinycast's saves land in the repo
-  # even if it replaces the file rather than writing through a file symlink.
-  home.file.".config/tinycast".source =
-    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/tinycast";
+  # Bloodcast resolves the link before saving, so only the preferences file is shared.
+  home.file.".config/bloodcast/config.json".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/bloodcast/config.json";
   # The wizard resolves this symlink before rewriting, so `p10k configure` saves into the repo.
   home.file.".p10k.zsh".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.p10k.zsh";

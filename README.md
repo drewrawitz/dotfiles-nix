@@ -44,7 +44,7 @@ Running the switch builds:
 On a brand new Mac, from a bare clone of this repo:
 
 ```sh
-git clone https://github.com/kunchenguid/dotfiles.git
+git clone https://github.com/drewrawitz/dotfiles-nix.git dotfiles
 cd dotfiles
 ```
 
@@ -74,7 +74,7 @@ These need a human, so the config can't do them:
 - Set Helium as the default browser (System Settings → Desktop & Dock → Default web browser). macOS requires a confirmation click.
 - `gh auth login`, and let it set up git to use your GitHub login.
 - Open Helium and click Enable on each extension it says was added. Chromium-based browsers never turn on an extension installed from outside the browser until you approve it.
-- Import your Raycast `.rayconfig` export into Tinycast, then enable the extensions you use.
+- [Set up Bloodcast signing and Accessibility](#bloodcast), then open the managed app.
 - Enter the Shottr license.
 - Sign into 1Password, Slack and GitHub Desktop.
 - In 1Password → Settings → Browser, use Add Browser to allow Helium, or the 1Password extension can't connect to the app.
@@ -89,6 +89,94 @@ nix build .#darwinConfigurations.mac.system --dry-run
 ```
 
 If you renamed the host label in "Make it yours", substitute your label for `mac` in these commands.
+
+## Bloodcast
+
+On Apple Silicon with macOS 15+ and Xcode Command Line Tools (`xcode-select --install`),
+both bootstrap and rebuild install [Bloodcast](https://github.com/drewrawitz/bloodcast)
+at `~/Applications/Bloodcast.app`. Nix fetches the pinned source and Blood 0.0.23.
+Home Manager runs `make app` as you in a temporary directory. The compiler is private
+to this build. A valid bundle with the same source, compiler and signing certificate
+is reused. Activation never starts or quits the app.
+
+1. For stable permissions, [set up signing](#one-time-local-signing) before the first
+   launch. You can also do this before bootstrap.
+2. Quit any other copy, then run `open "$HOME/Applications/Bloodcast.app"`.
+   Spotlight's Cmd+Space shortcut is disabled so Bloodcast can use it.
+3. For window shortcuts, add that app under **System Settings → Privacy & Security →
+   Accessibility** and enable it. Retry the shortcut. With the same path and signing
+   identity, this should be a one-time approval per Mac.
+
+**Preferences.** Home Manager links `~/.config/bloodcast/config.json` to
+[`home/.config/bloodcast/config.json`](home/.config/bloodcast/config.json).
+Settings writes through the link. Review the Git diff before committing.
+If you have a regular file there before bootstrap, merge your preferences into
+the checkout and move the original aside first. Clipboard history is enabled,
+but clips stay in memory. Usage scores and signing material stay on the Mac.
+Launch at login is off. To enable it, use Settings in the managed copy.
+
+**Updates.** Quit the managed app. In [bloodcast.nix](bloodcast.nix), update
+`rev` to the full commit ID and set its `hash` to `lib.fakeHash`. Run
+`./rebuild.sh`, copy the reported `got:` hash into the quoted hash string,
+then rebuild again. Update the compiler URL and hash the same way if needed.
+
+**Development.** The installer never touches `~/www/bloodcast`. Both copies
+share settings and shortcuts. Quit the managed copy before running `make run`
+in the checkout. Quit the development copy before reopening the managed path.
+
+### One-time local signing
+
+Skip this if you already have the dedicated identity and its `signing.pem`.
+Without the PEM, the Makefile signs ad hoc and macOS may ask again for
+Accessibility after updates. With the PEM, it checks the exact self-issued
+Bloodcast name and uses that certificate's fingerprint. A bad certificate or
+missing key stops installation. No Apple signing account is involved.
+
+On a **new Mac only**, run the following as your user, without sudo. Use a
+temporary passphrase for the encrypted key and PKCS#12 export and enter it
+again at import. Approve the user trust change for code signing. The
+[macOS security tool](https://github.com/apple-oss-distributions/Security/blob/main/SecurityTool/macOS/security.1)
+imports the key as non-exportable (`-x`). Only this manual step changes trust.
+
+```sh
+(
+  set -eu
+  umask 077
+  export PATH=/usr/bin:/bin
+  dir="$HOME/Library/Application Support/Bloodcast"
+  keychain="$HOME/Library/Keychains/login.keychain-db"
+  mkdir -p "$dir"
+  if [ -e "$dir/signing.pem" ] || [ -L "$dir/signing.pem" ]; then
+    echo "Refusing to replace signing.pem" >&2
+    exit 1
+  fi
+  tmp=$(mktemp -d)
+  trap 'rm -rf "$tmp"' EXIT
+  cd "$tmp"
+  cat > cert.cnf <<'CONF'
+[req]
+prompt = no
+distinguished_name = subject
+x509_extensions = usage
+[subject]
+CN = Bloodcast Local Development
+[usage]
+basicConstraints = critical,CA:FALSE
+keyUsage = critical,digitalSignature
+extendedKeyUsage = critical,codeSigning
+CONF
+  openssl req -newkey rsa:3072 -x509 -sha256 -days 3652 -config cert.cnf \
+    -keyout key.pem -out cert.pem
+  openssl pkcs12 -export -inkey key.pem -in cert.pem -out signing.p12
+  security import signing.p12 -k "$keychain" -f pkcs12 -x -T /usr/bin/codesign
+  security add-trusted-cert -k "$keychain" -r trustRoot -p codeSign cert.pem
+  cp cert.pem "$dir/signing.pem"
+)
+```
+
+This creates a roughly ten-year identity in your login keychain. If you already
+bootstrapped, quit the managed copy and run `./rebuild.sh` to pick up the PEM
+before granting Accessibility.
 
 ## Daily use
 
