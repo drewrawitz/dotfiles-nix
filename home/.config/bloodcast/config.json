@@ -170,6 +170,11 @@
     },
     "net.battle.bootstrapper" : {
       "hidden" : true
+    },
+    "net.imput.helium" : {
+      "aliases" : [
+        "browser"
+      ]
     }
   },
   "centerThirdShortcut" : "ctrl+cmd+down",
