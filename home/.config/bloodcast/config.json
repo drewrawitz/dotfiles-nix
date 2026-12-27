@@ -24,6 +24,9 @@
     "com.apple.BluetoothFileExchange" : {
       "hidden" : true
     },
+    "com.apple.bootcampassistant" : {
+      "hidden" : true
+    },
     "com.apple.Chess" : {
       "hidden" : true
     },
@@ -70,6 +73,9 @@
       "hidden" : true
     },
     "com.apple.Home" : {
+      "hidden" : true
+    },
+    "com.apple.iBooksX" : {
       "hidden" : true
     },
     "com.apple.Image_Capture" : {
@@ -127,6 +133,9 @@
       "hidden" : true
     },
     "com.apple.siri.launcher" : {
+      "hidden" : true
+    },
+    "com.apple.Stickies" : {
       "hidden" : true
     },
     "com.apple.stocks" : {
