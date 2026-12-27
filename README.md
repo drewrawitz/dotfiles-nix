@@ -98,8 +98,11 @@ both bootstrap and rebuild install [Bloodcast](https://github.com/drewrawitz/blo
 at `~/Applications/Bloodcast.app`. The Bloodcast input tracks `main`, and
 `flake.lock` records the exact commit used by each rebuild. The Blood compiler
 is pinned separately to 0.0.23 in [bloodcast.nix](bloodcast.nix).
-Home Manager runs `make app` as you in a temporary directory. The compiler is private
-to this build. A valid bundle with the same source, compiler and signing certificate
+Home Manager links the same compiler into `~/.local/bin/blood` so `blood` and
+`make switch` work in the development checkout.
+
+Home Manager runs `make app` as you in a temporary directory.
+A valid bundle with the same source, compiler and signing certificate
 is reused. Activation never starts or quits the app.
 
 1. If you skipped the bootstrap prompt, you can still [set up signing](#one-time-local-signing) before the first launch.

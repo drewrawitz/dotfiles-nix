@@ -28,10 +28,10 @@
       # The one username line to change if this isn't your machine.
       # bootstrap.sh offers to rewrite this for you if your macOS username differs.
       user = "drewrawitz";
-      bloodcastPackage = import ./bloodcast.nix {
+      inherit (import ./bloodcast.nix {
         inherit bloodcast;
         pkgs = nixpkgs.legacyPackages.aarch64-darwin;
-      };
+      }) blood bloodcastPackage;
     in
     {
       packages.aarch64-darwin.bloodcast = bloodcastPackage;
@@ -46,7 +46,7 @@
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
-            home-manager.extraSpecialArgs = { inherit user bloodcastPackage; };
+            home-manager.extraSpecialArgs = { inherit user blood bloodcastPackage; };
             home-manager.users.${user} = import ./home.nix;
           }
         ];

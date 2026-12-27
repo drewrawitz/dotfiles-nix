@@ -1,4 +1,4 @@
-{ config, lib, pkgs, user, bloodcastPackage, ... }:
+{ config, lib, pkgs, user, blood, bloodcastPackage, ... }:
 
 let
   dotfiles = "${config.home.homeDirectory}/.dotfiles";
@@ -117,6 +117,9 @@ in
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/wezterm";
   home.file.".config/nvim".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/nvim";
+  home.file.".local/bin/blood" = lib.mkIf pkgs.stdenv.hostPlatform.isAarch64 {
+    source = "${blood}/blood";
+  };
   home.activation.installBloodcast = lib.mkIf pkgs.stdenv.hostPlatform.isAarch64 (
     lib.hm.dag.entryAfter [ "linkGeneration" ] ''
       run ${bloodcastPackage}/bin/bloodcast install
