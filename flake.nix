@@ -14,11 +14,16 @@
     # Pinned for Homebrew 7.0.4 and newer cask syntax.
     nix-homebrew.url = "github:zhaofengli/nix-homebrew/c11cccfdd36dd69b5323d70d354b2853379c2426";
 
+    bloodcast = {
+      url = "github:drewrawitz/bloodcast/main";
+      flake = false;
+    };
+
     skillshare.url = "github:runkids/skillshare";
     skillshare.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = inputs@{ self, nix-darwin, nix-homebrew, home-manager, nixpkgs, skillshare }:
+  outputs = { self, bloodcast, nix-darwin, nix-homebrew, home-manager, nixpkgs, skillshare }:
     let
       # The one username line to change if this isn't your machine.
       # bootstrap.sh offers to rewrite this for you if your macOS username differs.
@@ -35,7 +40,7 @@
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
-            home-manager.extraSpecialArgs = { inherit user; };
+            home-manager.extraSpecialArgs = { inherit user bloodcast; };
             home-manager.users.${user} = import ./home.nix;
           }
         ];

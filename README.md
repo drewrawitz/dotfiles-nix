@@ -94,7 +94,9 @@ If you renamed the host label in "Make it yours", substitute your label for `mac
 
 On Apple Silicon with macOS 15+ and Xcode Command Line Tools (`xcode-select --install`),
 both bootstrap and rebuild install [Bloodcast](https://github.com/drewrawitz/bloodcast)
-at `~/Applications/Bloodcast.app`. Nix fetches the pinned source and Blood 0.0.23.
+at `~/Applications/Bloodcast.app`. The Bloodcast input tracks `main`, and
+`flake.lock` records the exact commit used by each rebuild. The Blood compiler
+is pinned separately to 0.0.23 in [bloodcast.nix](bloodcast.nix).
 Home Manager runs `make app` as you in a temporary directory. The compiler is private
 to this build. A valid bundle with the same source, compiler and signing certificate
 is reused. Activation never starts or quits the app.
@@ -115,10 +117,16 @@ the checkout and move the original aside first. Clipboard history is enabled,
 but clips stay in memory. Usage scores and signing material stay on the Mac.
 Launch at login is off. To enable it, use Settings in the managed copy.
 
-**Updates.** Quit the managed app. In [bloodcast.nix](bloodcast.nix), update
-`rev` to the full commit ID and set its `hash` to `lib.fakeHash`. Run
-`./rebuild.sh`, copy the reported `got:` hash into the quoted hash string,
-then rebuild again. Update the compiler URL and hash the same way if needed.
+**Updates.** Push your changes to Bloodcast’s `main` branch, quit the managed
+app, then run these commands from the dotfiles checkout.
+
+```sh
+nix flake update bloodcast
+./rebuild.sh
+```
+
+Commit the updated `flake.lock` to use that revision on other Macs.
+Ordinary rebuilds keep the locked revision. No release or tag is required.
 
 **Development.** The installer never touches `~/www/bloodcast`. Both copies
 share settings and shortcuts. Quit the managed copy before running `make run`

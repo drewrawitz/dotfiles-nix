@@ -1,12 +1,6 @@
-{ lib, pkgs, ... }:
+{ bloodcast, lib, pkgs, ... }:
 
 let
-  source = pkgs.fetchFromGitHub {
-    owner = "drewrawitz";
-    repo = "bloodcast";
-    rev = "ecbc18aa5e2664da3b71448ae891a60083b8b9fa";
-    hash = "sha256-z6RmffmkVxknELHp9EmVqDytTGOCIxGAr6Fzf2HaXxQ=";
-  };
   blood = pkgs.fetchzip {
     url = "https://github.com/anomalyco/blood/releases/download/v0.0.23/blood-0.0.23-macos-arm64.tar.gz";
     hash = "sha256-O7WsaGCjfo3Yl3FoYuuBFymmwkMJB0lNHyCUg9hrvxg=";
@@ -25,7 +19,7 @@ let
 
     # Keep the build marker with the bundle, outside its signed contents.
     marker=dev.bloodcast.dotfiles
-    inputs="${source} ${blood} $signing"
+    inputs="${bloodcast} ${blood} $signing"
     if [[ -e "$app" || -L "$app" ]]; then
       if ! installed=$(xattr -p "$marker" "$app"); then
         echo "Move the unmanaged $app aside before installing Bloodcast." >&2
@@ -44,7 +38,7 @@ let
     work=$(mktemp -d "$HOME/Applications/.bloodcast.XXXXXX")
     trap 'rm -rf "$work"' EXIT
     cd "$work"
-    cp -R ${source}/. .
+    cp -R ${bloodcast}/. .
     chmod -R u+w .
     make app
     xattr -w "$marker" "$inputs" build/Bloodcast.app
