@@ -2,6 +2,7 @@
 
 rec {
   blood = pkgs.fetchzip {
+    stripRoot = false;
     url = "https://github.com/anomalyco/blood/releases/download/v0.0.23/blood-0.0.23-macos-arm64.tar.gz";
     hash = "sha256-O7WsaGCjfo3Yl3FoYuuBFymmwkMJB0lNHyCUg9hrvxg=";
   };
